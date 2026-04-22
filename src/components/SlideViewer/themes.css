@@ -1,0 +1,238 @@
+/* ======================================================
+   SAMPLE CSS SLIDES
+====================================================== */
+
+.sample-one {
+  background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+}
+
+.sample-two {
+  background: linear-gradient(135deg, #a18cd1, #fbc2eb);
+}
+
+.sample-three {
+  background: linear-gradient(135deg, #43cea2, #185a9d);
+}
+
+/* ======================================================
+   STAGE BASE
+====================================================== */
+
+.stage {
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.stage-container {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Normal / Fullscreen sizing */
+.stage-normal {
+  width: 500px;
+  height: 300px;
+  margin: 12px auto;
+}
+
+.stage-fullscreen {
+  width: 100vw;
+  height: 100vh;
+  margin: 0;
+}
+
+/* ======================================================
+   SLIDE MEDIA (IMAGE + CSS)
+====================================================== */
+
+.slide-media {
+  width: 100%;
+  height: 100%;
+  border-radius: 12px;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+}
+
+/* CSS sample slides use cover */
+.slide-media.sample-one,
+.slide-media.sample-two,
+.slide-media.sample-three {
+  background-size: cover;
+}
+
+/* ======================================================
+   THEMES
+====================================================== */
+
+/* ---------- Theme A ---------- */
+.theme-A .slide-media {
+  background-color: black;
+}
+
+/* ---------- Theme B ---------- */
+.theme-B .slide-media {
+  animation: slide-left 0.8s ease forwards;
+}
+
+/* ---------- Theme C ---------- */
+.theme-C .slide-media {
+  animation: slide-up 0.8s ease forwards;
+}
+
+/* ---------- Theme D ---------- */
+.theme-D .slide-media {
+  animation: stackFade 0.8s ease forwards;
+  border: 4px solid white;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+  transform: rotate(var(--rand-rotate));
+}
+
+/* ---------- Theme E (DOOR OPEN) ---------- */
+.theme-E .slide-media {
+  position: relative;
+  overflow: hidden;
+  background-size: cover;
+}
+
+/* doors */
+.theme-E .slide-media::before,
+.theme-E .slide-media::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  width: 50%;
+  height: 100%;
+  background-image: inherit;
+  background-size: cover;
+  background-position: center;
+  z-index: 2;
+}
+
+/* left door */
+.theme-E .slide-media::before {
+  left: 0;
+  transform-origin: left;
+  animation: door-left 0.9s ease forwards;
+}
+
+/* right door */
+.theme-E .slide-media::after {
+  right: 0;
+  transform-origin: right;
+  animation: door-right 0.9s ease forwards;
+}
+
+/* ---------- Theme F ---------- */
+.theme-F .slide-media {
+  animation: fade-zoom 0.8s ease forwards;
+}
+
+/* ======================================================
+   ANIMATIONS
+====================================================== */
+
+@keyframes slide-left {
+  from {
+    transform: translateX(-100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@keyframes slide-up {
+  from {
+    transform: translateY(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes stackFade {
+  from {
+    opacity: 0;
+    transform: scale(0.7);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes door-left {
+  from {
+    transform: rotateY(0);
+  }
+  to {
+    transform: rotateY(-90deg);
+  }
+}
+
+@keyframes door-right {
+  from {
+    transform: rotateY(0);
+  }
+  to {
+    transform: rotateY(90deg);
+  }
+}
+
+@keyframes fade-zoom {
+  from {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* ======================================================
+   SLIDE NAV ARROWS
+====================================================== */
+
+.nav-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: none;
+  cursor: pointer;
+  z-index: 10;
+
+  background: rgba(0, 0, 0, 0.55);
+  color: white;
+  font-size: 32px;
+}
+
+.nav-arrow.left {
+  left: 10px;
+}
+
+.nav-arrow.right {
+  right: 10px;
+}
+
+.nav-arrow:hover {
+  background: rgba(0, 0, 0, 0.8);
+}
+
+/* dark mode arrows */
+body.dark .nav-arrow {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+body.dark .nav-arrow:hover {
+  background: rgba(255, 255, 255, 0.3);
+}
