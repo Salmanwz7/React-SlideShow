@@ -1,0 +1,15 @@
+{
+  "files": {
+    "main.css": "/React-SlideShow/static/css/main.87385d22.css",
+    "main.js": "/React-SlideShow/static/js/main.0d677b23.js",
+    "static/js/453.e767b4c8.chunk.js": "/React-SlideShow/static/js/453.e767b4c8.chunk.js",
+    "index.html": "/React-SlideShow/index.html",
+    "main.87385d22.css.map": "/React-SlideShow/static/css/main.87385d22.css.map",
+    "main.0d677b23.js.map": "/React-SlideShow/static/js/main.0d677b23.js.map",
+    "453.e767b4c8.chunk.js.map": "/React-SlideShow/static/js/453.e767b4c8.chunk.js.map"
+  },
+  "entrypoints": [
+    "static/css/main.87385d22.css",
+    "static/js/main.0d677b23.js"
+  ]
+}
